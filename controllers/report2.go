@@ -24,8 +24,8 @@ func Report2Handler(c *gin.Context) {
 	// Mock Data (Replace with your database query or slice)
 	headers := []string{"ID", "Product Name", "Price", "Created At"}
 	rows := [][]interface{}{
-		{1, "Premium Microservice Framework", 199.99, time.Now().Format("2006-01-02")},
-		{2, "Go 1.26 Performance Tuning Guide", 49.50, time.Now().Format("2006-01-02")},
+		{1, "Premium Microservice Framework", 199.99, time.Now().AddDate(0, 0, -2).Format("2006-01-02 15:04:05")},
+		{2, "Go 1.26 Performance Tuning Guide", 49.50, time.Now().Format("2006-01-02 15:04:05")},
 		{3, "Automated Cloud Sync Engine", 1250.00, "2026-03-02"},
 		{4, "Next-Gen AI Toolkit", 3299.10, "2016-04-02"},
 	}
@@ -45,6 +45,7 @@ func Report2Handler(c *gin.Context) {
 		}
 	}
 	// generate in row 5 , col 3 a sum of previous prices
+	f.SetCellFormula(sheetName, "B6", "COUNTA(B2:B5)")
 	f.SetCellFormula(sheetName, "C6", "SUM(C2:C5)")
 
 	// Configure Content Headers for HTTP dynamic downloading
